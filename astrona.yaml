@@ -1,0 +1,118 @@
+# Course manifest for ATS160 - YAML & Config Fundamentals: Data Formats (ATP030).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to official specifications and tool manuals.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS160
+  title: 'YAML & Config Fundamentals: Data Formats'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Data Formats, the first domain
+    of YAML & Config Fundamentals: why programs keep settings in configuration files, and how
+    YAML, JSON, TOML and INI write the same data.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Data Formats
+  description: Why programs keep settings in configuration files, and how YAML, JSON, TOML and
+    INI write the same data.
+  status: alpha
+  content:
+  - type: reading
+    title: Data Formats
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Why Configuration Formats Exist
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Settings Outside The Code
+    path: sections/section-010/module-10/course-010-settings-outside-the-code.md
+  - type: reading
+    title: Structured Data
+    path: sections/section-010/module-10/course-020-structured-data.md
+  - type: reading
+    title: Written For People, Read By Programs
+    path: sections/section-010/module-10/course-030-written-for-people-read-by-programs.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Why Configuration Formats Exist'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: YAML, JSON, TOML And INI
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: JSON
+    path: sections/section-010/module-20/course-010-json.md
+  - type: reading
+    title: YAML
+    path: sections/section-010/module-20/course-020-yaml.md
+  - type: reading
+    title: Convert Between YAML And JSON
+    path: sections/section-010/module-20/course-030-convert-between-yaml-and-json.md
+  - type: reading
+    title: Convert Configuration Between YAML And JSON — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Convert Configuration Between YAML And JSON
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: yaml-json-conversion
+    task_kind: build
+    learning_goals:
+    - Convert a YAML file to JSON and a JSON file to YAML with yq, keeping the data and types.
+    tags:
+    - yaml
+    - json
+    - yq
+    - conversion
+    resources:
+    - name: 'yq: convert JSON to YAML'
+      url: https://mikefarah.gitbook.io/yq/usage/convert
+    - name: jq manual
+      url: https://jqlang.org/manual/v1.8/
+  - type: reading
+    title: Convert Configuration Between YAML And JSON — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: TOML And INI
+    path: sections/section-010/module-20/course-040-toml-and-ini.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: YAML, JSON, TOML And INI'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 10
+    pass_score: 70

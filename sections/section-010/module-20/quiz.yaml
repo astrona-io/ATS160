@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats160-010-02
+course_id: ATS160
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: YAML, JSON, TOML And INI
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats160-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise valid JSON.
+  source_readings:
+  - sections/section-010/module-20/course-010-json.md
+  prompt: Which of these is valid JSON?
+  options:
+  - id: a
+    text: '`{"port": 8080,}`'
+    explanation: JSON allows no comma after the last item.
+  - id: b
+    text: '`{''port'': 8080}`'
+    explanation: JSON strings and keys need double quotes, not single quotes.
+  - id: c
+    text: '`{"port": 8080} // web port`'
+    explanation: JSON has no comments.
+  - id: d
+    text: '`{"port": 8080, "debug": false}`'
+    explanation: Correct. Double-quoted keys, a number, a boolean and no trailing comma.
+  correct_option: d
+  explanation: JSON needs double quotes, allows no trailing comma and has no comments.
+- id: ats160-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Indent YAML correctly.
+  source_readings:
+  - sections/section-010/module-20/course-020-yaml.md
+  prompt: What must you use to indent nested keys in YAML?
+  options:
+  - id: a
+    text: Spaces, the same number for every key at one level.
+    explanation: Correct. YAML forbids tabs for indentation.
+  - id: b
+    text: Tabs, one per level.
+    explanation: YAML does not allow tabs for indentation.
+  - id: c
+    text: Curly brackets around each level.
+    explanation: That is flow style. Block style uses indentation.
+  - id: d
+    text: Any mix of tabs and spaces.
+    explanation: Tabs are not allowed, and keys at one level need the same indentation.
+  correct_option: a
+  explanation: YAML block style shows nesting with spaces; tabs are an error.
+- id: ats160-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Keep a value as a string in YAML.
+  source_readings:
+  - sections/section-010/module-20/course-020-yaml.md
+  prompt: 'A YAML file has `version: 2.4`, but the program needs the text `2.4`. What fixes it?'
+  options:
+  - id: a
+    text: 'Write `version: 2.4.`'
+    explanation: That gives the string `2.4.`, which is a different value.
+  - id: b
+    text: 'Write `version: "2.4"`.'
+    explanation: Correct. Quotes make the value a string.
+  - id: c
+    text: Indent the line by two more spaces.
+    explanation: Indentation changes the structure, not the type.
+  - id: d
+    text: Add a comment after the value.
+    explanation: A comment does not change the type.
+  correct_option: b
+  explanation: Without quotes YAML reads `2.4` as a number. Quote values that must stay text.
+- id: ats160-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Spot the missing space after a colon.
+  source_readings:
+  - sections/section-010/module-20/course-020-yaml.md
+  prompt: What does `yq` read from the line `port:8080`?
+  options:
+  - id: a
+    text: A key `port` with the number 8080.
+    explanation: A key needs a space after the colon.
+  - id: b
+    text: A parse error.
+    explanation: It parses, but not as a mapping.
+  - id: c
+    text: One string, `port:8080`.
+    explanation: Correct. Without the space there is no key, only a string.
+  - id: d
+    text: A key `port` with the string `8080`.
+    explanation: There is no key without the space.
+  correct_option: c
+  explanation: 'YAML needs `key: value` with a space after the colon.'
+- id: ats160-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Convert YAML to JSON with yq.
+  source_readings:
+  - sections/section-010/module-20/course-030-convert-between-yaml-and-json.md
+  prompt: Which command writes the data of `probe.yaml` as JSON to `probe.json`?
+  options:
+  - id: a
+    text: '`yq -p json probe.yaml > probe.json`'
+    explanation: '`-p json` says the input is JSON, which it is not.'
+  - id: b
+    text: '`yq probe.yaml > probe.json`'
+    explanation: Without `-o json`, `yq` prints YAML for a `.yaml` file.
+  - id: c
+    text: '`yq -o json probe.yaml > probe.yaml`'
+    explanation: That empties the source file and writes to the wrong name.
+  - id: d
+    text: '`yq -o json probe.yaml > probe.json`'
+    explanation: Correct. `-o json` sets the output format and `>` saves it.
+  correct_option: d
+  explanation: '`-o` sets the output format; redirect into a new file.'
+- id: ats160-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know what a conversion loses.
+  source_readings:
+  - sections/section-010/module-20/course-030-convert-between-yaml-and-json.md
+  prompt: You convert `probe.yaml` to JSON and back to YAML. What is different from the original?
+  options:
+  - id: a
+    text: The comments are gone.
+    explanation: Correct. JSON has no comments, so they cannot come back.
+  - id: b
+    text: The keys are sorted by name.
+    explanation: '`yq` keeps the key order.'
+  - id: c
+    text: Every number became a string.
+    explanation: The types stay the same.
+  - id: d
+    text: The lists became mappings.
+    explanation: The structure stays the same.
+  correct_option: a
+  explanation: A conversion keeps the data, types and key order, but comments do not survive JSON.
+- id: ats160-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know TOML has no null.
+  source_readings:
+  - sections/section-010/module-20/course-040-toml-and-ini.md
+  prompt: How do you say "no owner" in a TOML file?
+  options:
+  - id: a
+    text: '`owner = null`'
+    explanation: TOML has no null value; this fails to parse.
+  - id: b
+    text: Leave the `owner` key out.
+    explanation: Correct. A missing key is how TOML says there is no value.
+  - id: c
+    text: '`owner = ~`'
+    explanation: '`~` means null in YAML, not in TOML.'
+  - id: d
+    text: '`owner = none`'
+    explanation: An unquoted word is not a valid TOML value.
+  correct_option: b
+  explanation: TOML has no null, so you leave the key out.
+- id: ats160-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain INI types.
+  source_readings:
+  - sections/section-010/module-20/course-040-toml-and-ini.md
+  prompt: '`configparser` reads `port = 8080` from an INI file. What does `config["probe"]["port"]` return?'
+  options:
+  - id: a
+    text: The number 8080.
+    explanation: INI has no types; use `getint` for a number.
+  - id: b
+    text: '`None`.'
+    explanation: The key exists, so it has a value.
+  - id: c
+    text: The string `'8080'`.
+    explanation: Correct. Every INI value is a string.
+  - id: d
+    text: A list with one item.
+    explanation: INI has no lists.
+  correct_option: c
+  explanation: INI values are always strings; the program converts them, for example with `getint`.

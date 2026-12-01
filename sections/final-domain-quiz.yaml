@@ -1,0 +1,237 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats160-final
+course_id: ATS160
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats160-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why configuration is kept outside the code.
+  source_readings:
+  - sections/section-010/module-10/course-010-settings-outside-the-code.md
+  prompt: A team runs the same service on three machines, each with a different port. Where should the
+    port live?
+  options:
+  - id: a
+    text: In a configuration file on each machine.
+    explanation: Correct. The code stays the same and each machine has its own settings.
+  - id: b
+    text: Hard-coded in the program, with one build per machine.
+    explanation: That means three versions of the code to maintain.
+  - id: c
+    text: In a comment at the top of the code.
+    explanation: Programs skip comments.
+  - id: d
+    text: In the name of the program file.
+    explanation: A file name is not a place for settings.
+  correct_option: a
+  explanation: Settings that differ between machines belong in configuration, not in code.
+- id: ats160-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the building blocks of structured data.
+  source_readings:
+  - sections/section-010/module-10/course-020-structured-data.md
+  prompt: In the probe settings, `sensors` holds `camera` and `spectrometer` in order. What kind of node
+    is `sensors`?
+  options:
+  - id: a
+    text: A scalar.
+    explanation: A scalar is one single value.
+  - id: b
+    text: A list.
+    explanation: Correct. A list is an ordered row of values.
+  - id: c
+    text: A mapping.
+    explanation: A mapping has keys; these values have none.
+  - id: d
+    text: A comment.
+    explanation: A comment is skipped by the parser.
+  correct_option: b
+  explanation: An ordered row of values is a list (a sequence in YAML, an array in JSON).
+- id: ats160-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a parser error.
+  source_readings:
+  - sections/section-010/module-10/course-030-written-for-people-read-by-programs.md
+  prompt: '`jq` prints `parse error: Expected another key-value pair at line 4, column 1`. What should
+    you do first?'
+  options:
+  - id: a
+    text: Reinstall jq.
+    explanation: The tool works; the file has a mistake.
+  - id: b
+    text: Delete the file and start over.
+    explanation: The error tells you where to look.
+  - id: c
+    text: Look at line 4 and the line just before it.
+    explanation: Correct. The parser gives up where it notices the mistake, often just after it.
+  - id: d
+    text: Convert the file to YAML.
+    explanation: A broken JSON file cannot be converted.
+  correct_option: c
+  explanation: The line and column show where the parser gave up; the mistake is there or just before
+    it.
+- id: ats160-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know that a missing key is null.
+  source_readings:
+  - sections/section-010/module-10/course-020-structured-data.md
+  prompt: What does `jq .speed settings.json` print when the file has no `speed` key?
+  options:
+  - id: a
+    text: An error.
+    explanation: '`jq` does not fail on a missing key.'
+  - id: b
+    text: An empty line.
+    explanation: It prints a value.
+  - id: c
+    text: '`0`.'
+    explanation: A missing key is not zero.
+  - id: d
+    text: '`null`.'
+    explanation: Correct. A missing key reads as null, so check the key name when you see it.
+  correct_option: d
+  explanation: A missing key gives `null`, which can hide a typo in the path.
+- id: ats160-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise valid JSON.
+  source_readings:
+  - sections/section-010/module-20/course-010-json.md
+  prompt: Why does `jq` reject a file that starts with `// relay settings`?
+  options:
+  - id: a
+    text: JSON has no comments.
+    explanation: Correct. Any comment makes a JSON file invalid.
+  - id: b
+    text: The comment must use `#`.
+    explanation: JSON has no comment syntax at all.
+  - id: c
+    text: The comment must be at the end of the file.
+    explanation: There is no place in JSON for a comment.
+  - id: d
+    text: '`jq` needs the `-r` option for comments.'
+    explanation: '`-r` prints raw strings; it does not allow comments.'
+  correct_option: a
+  explanation: JSON has no comments. Use YAML or TOML when a file needs notes.
+- id: ats160-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how YAML decides a type.
+  source_readings:
+  - sections/section-010/module-20/course-020-yaml.md
+  prompt: In YAML, which value is a string?
+  options:
+  - id: a
+    text: '`port: 8080`'
+    explanation: That is an integer.
+  - id: b
+    text: '`version: "2.4"`'
+    explanation: Correct. The quotes make it a string.
+  - id: c
+    text: '`thrust: 0.5`'
+    explanation: That is a float.
+  - id: d
+    text: '`debug: false`'
+    explanation: That is a boolean.
+  correct_option: b
+  explanation: YAML guesses the type of an unquoted value; quotes always give a string.
+- id: ats160-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Relate YAML flow style to JSON.
+  source_readings:
+  - sections/section-010/module-20/course-020-yaml.md
+  prompt: Why can a YAML 1.2 parser read almost any JSON file?
+  options:
+  - id: a
+    text: YAML parsers convert JSON with a special mode.
+    explanation: No special mode is needed.
+  - id: b
+    text: JSON files always use block style.
+    explanation: JSON uses brackets, not indentation.
+  - id: c
+    text: JSON's brackets are YAML flow style.
+    explanation: Correct. Flow style uses the same brackets and quotes.
+  - id: d
+    text: YAML ignores brackets.
+    explanation: Brackets mean flow-style mappings and lists in YAML.
+  correct_option: c
+  explanation: YAML 1.2 flow style matches JSON syntax, so JSON is almost always valid YAML.
+- id: ats160-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Convert JSON to YAML with yq.
+  source_readings:
+  - sections/section-010/module-20/course-030-convert-between-yaml-and-json.md
+  prompt: Which command prints `relay.json` as YAML?
+  options:
+  - id: a
+    text: '`yq relay.json`'
+    explanation: '`yq` keeps JSON output for a `.json` file.'
+  - id: b
+    text: '`jq -o yaml relay.json`'
+    explanation: '`jq` has no YAML output.'
+  - id: c
+    text: '`yq -o json relay.json`'
+    explanation: That prints JSON.
+  - id: d
+    text: '`yq -p json -o yaml relay.json`'
+    explanation: Correct. `-p` names the input format, `-o` the output format.
+  correct_option: d
+  explanation: Name both formats so the command is clear.
+- id: ats160-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Avoid destroying the source file.
+  source_readings:
+  - sections/section-010/module-20/course-030-convert-between-yaml-and-json.md
+  prompt: What happens with `yq -o json probe.yaml > probe.yaml`?
+  options:
+  - id: a
+    text: The shell empties `probe.yaml` before `yq` reads it.
+    explanation: Correct. The data is lost; always write to a new file.
+  - id: b
+    text: '`probe.yaml` now holds JSON.'
+    explanation: The file is emptied first, so there is no data to convert.
+  - id: c
+    text: '`yq` refuses to run.'
+    explanation: '`yq` runs on the empty file.'
+  - id: d
+    text: Nothing changes.
+    explanation: The redirect empties the file.
+  correct_option: a
+  explanation: The shell opens the output file for writing before the command starts, which empties it.
+- id: ats160-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare TOML and INI.
+  source_readings:
+  - sections/section-010/module-20/course-040-toml-and-ini.md
+  prompt: A TOML file and an INI file both have `port = 8080`. What is the difference?
+  options:
+  - id: a
+    text: There is none; both give the number 8080.
+    explanation: INI has no types.
+  - id: b
+    text: TOML gives the number 8080; INI gives the string `8080`.
+    explanation: Correct. TOML has types; every INI value is a string.
+  - id: c
+    text: TOML gives a string; INI gives a number.
+    explanation: It is the other way round.
+  - id: d
+    text: Both give the string `8080`.
+    explanation: TOML reads 8080 as an integer.
+  correct_option: b
+  explanation: TOML has real types; an INI program must convert each value itself.
