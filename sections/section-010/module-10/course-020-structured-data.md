@@ -114,7 +114,7 @@ bridge
 
 None of these commands changes `settings.json`. `jq` only reads the file and prints to the terminal.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 A Kubernetes manifest (a file that describes an object for Kubernetes to create) is structured data of exactly this kind. A Deployment is a mapping, its `containers` field is a list of mappings, and each container has a mapping of settings such as `image` and `ports`. Paths such as `.spec.template.spec.containers[0].image` are how tools and people point at one value in it.
 

@@ -129,9 +129,9 @@ The parser now accepts the file. To see the error again, put the comma back. For
 
 Configuration files are plain text, not a special binary file. You can print them with `cat`, edit them with any editor, compare two versions with `diff` and keep their history in a version control system such as Git. A reviewer can read a change to one setting line by line before it reaches a real system.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
-Kubernetes manifests, Docker Compose files (`compose.yaml`) and the configuration of most cloud native tools are written in YAML. `kubectl`, the Kubernetes command-line tool, also accepts JSON, because every Kubernetes object is the same tree of mappings, lists and scalars. A broken manifest fails in the parser, and `kubectl` prints the number of the line where the parser gave up.
+Kubernetes manifests, Docker Compose files (`compose.yaml`) and the configuration of most Cloud Native tools are written in YAML. `kubectl`, the Kubernetes command-line tool, also accepts JSON, because every Kubernetes object is the same tree of mappings, lists and scalars. A broken manifest fails in the parser, and `kubectl` prints the number of the line where the parser gave up.
 
 You now know what a parser does, why a configuration format needs exact rules, and how to read a parse error by its line and column. With that, you can tell structured data apart from the text format that writes it down.
 

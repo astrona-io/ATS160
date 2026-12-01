@@ -120,7 +120,7 @@ To clean up, remove the files you made:
 rm probe.json relay.yaml back.yaml
 ```
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Kubernetes reads both formats. `kubectl apply -f` accepts a YAML or a JSON manifest, and `kubectl get` prints an object in either format with `-o yaml` or `-o json`. Many people read objects as YAML and use JSON when a script processes them with `jq`.
 

@@ -99,7 +99,7 @@ The script did not change, but its behaviour did. The configuration file on disk
 
 This split is the reason configuration files exist. The same code runs on every machine, and each machine has its own configuration file. A program can also take settings from **environment variables** (named values the shell passes to every program it starts) and from **command-line options** such as `--port 9090`. A configuration file is the best place when there are many settings, or when they need comments and structure.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 A container image holds the code of a program and is built once. The same image runs on a laptop, in a test cluster and in production. Each place gives the container its own configuration from outside the image: a configuration file mounted into the container, or environment variables. Kubernetes stores such files in an object called a ConfigMap. None of that works unless the program reads its settings from outside its code.
 

@@ -122,7 +122,7 @@ The four files hold almost the same data. The table compares what each format ca
 
 You meet each format in a different place. JSON is the format of web APIs and of tool output. YAML holds Kubernetes manifests, `compose.yaml` files and many build pipelines. TOML holds `pyproject.toml` in Python projects, `Cargo.toml` in Rust projects, and the `config.toml` of containerd, the container runtime under many Kubernetes nodes. INI-style files hold systemd units, the Quadlet `.container` files that run Podman containers as services, and Git's own settings file.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 One container platform uses several formats. A Kubernetes node may run containerd with a TOML configuration, start services from INI-style systemd units, and receive its workloads as YAML manifests. Knowing the rules of each format tells you, for example, that `8080` in a systemd unit is text the program parses, while `8080` in a YAML manifest is already a number.
 
