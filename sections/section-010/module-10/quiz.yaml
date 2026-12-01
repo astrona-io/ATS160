@@ -1,0 +1,203 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats160-010-01
+course_id: ATS160
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Why Configuration Formats Exist
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats160-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the difference between code and configuration.
+  source_readings:
+  - sections/section-010/module-10/course-010-settings-outside-the-code.md
+  prompt: A script has the server name `outpost` written into its code. What is a value like this called?
+  options:
+  - id: a
+    text: A hard-coded value.
+    explanation: Correct. The only way to change it is to edit the program itself.
+  - id: b
+    text: A comment.
+    explanation: A comment is a note for people that the program skips. The server name is used by the
+      program.
+  - id: c
+    text: An environment variable.
+    explanation: An environment variable is passed in from the shell, not written into the code.
+  - id: d
+    text: A scalar list.
+    explanation: There is no such term. A list holds several values; this is one value in the code.
+  correct_option: a
+  explanation: A hard-coded value sits inside the code, so every change to it is a change to the program.
+- id: ats160-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why settings live in a configuration file.
+  source_readings:
+  - sections/section-010/module-10/course-010-settings-outside-the-code.md
+  prompt: Why do programs read settings such as a port from a configuration file?
+  options:
+  - id: a
+    text: A file makes the program run faster.
+    explanation: Reading a file does not make a program faster.
+  - id: b
+    text: The same code can run on many machines, each with its own settings.
+    explanation: Correct. A person changes the file, not the code.
+  - id: c
+    text: Programs cannot hold numbers in their code.
+    explanation: Code can hold numbers. The point is that the value differs between machines.
+  - id: d
+    text: Configuration files are encrypted, so the settings stay secret.
+    explanation: Configuration files are plain text. They are not encrypted.
+  correct_option: b
+  explanation: The code stays the same everywhere, and each machine gets its own configuration file that
+    a person can edit.
+- id: ats160-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know when a program reads its configuration.
+  source_readings:
+  - sections/section-010/module-10/course-010-settings-outside-the-code.md
+  prompt: You change the port in the configuration file of a program that is already running. What usually
+    happens?
+  options:
+  - id: a
+    text: The program switches to the new port at once.
+    explanation: Most programs read their configuration only when they start.
+  - id: b
+    text: The file change is rejected because the program has it open.
+    explanation: The editor saves the file normally.
+  - id: c
+    text: Nothing changes until the program starts again and reads the file.
+    explanation: Correct. Restart the program after a change.
+  - id: d
+    text: The program deletes the file.
+    explanation: A program does not delete its configuration file.
+  correct_option: c
+  explanation: Most programs read their configuration file once, when they start, so a change takes effect
+    after a restart.
+- id: ats160-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the building blocks of structured data.
+  source_readings:
+  - sections/section-010/module-10/course-020-structured-data.md
+  prompt: In structured data, what is a mapping?
+  options:
+  - id: a
+    text: One single value, such as `9090`.
+    explanation: That is a scalar.
+  - id: b
+    text: An ordered row of values.
+    explanation: That is a list (a sequence in YAML, an array in JSON).
+  - id: c
+    text: A note for people that the parser skips.
+    explanation: That is a comment.
+  - id: d
+    text: A set of key and value pairs, where each key appears once.
+    explanation: Correct. JSON calls a mapping an object.
+  correct_option: d
+  explanation: A mapping is a set of key and value pairs. Scalars are single values and lists are ordered
+    values.
+- id: ats160-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell strings and numbers apart.
+  source_readings:
+  - sections/section-010/module-10/course-020-structured-data.md
+  prompt: Which statement about `"9090"` and `9090` in a JSON file is true?
+  options:
+  - id: a
+    text: '`"9090"` is a string and `9090` is a number.'
+    explanation: Correct. The quotes make it text.
+  - id: b
+    text: Both are numbers.
+    explanation: The quotes make `"9090"` a string.
+  - id: c
+    text: Both are strings.
+    explanation: '`9090` without quotes is a number in JSON.'
+  - id: d
+    text: '`9090` is a boolean.'
+    explanation: A boolean is true or false.
+  correct_option: a
+  explanation: In JSON, a value in double quotes is a string. A program that expects a number can reject
+    the string.
+- id: ats160-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read one value by its path.
+  source_readings:
+  - sections/section-010/module-10/course-020-structured-data.md
+  prompt: '`settings.json` has a list `sensors` with the values `camera` and `magnetometer`. What does
+    `jq ''.sensors[1]'' settings.json` print?'
+  options:
+  - id: a
+    text: '`"camera"`'
+    explanation: That is index 0, the first item.
+  - id: b
+    text: '`"magnetometer"`'
+    explanation: Correct. Index 1 is the second item.
+  - id: c
+    text: '`null`'
+    explanation: The list has an item with index 1.
+  - id: d
+    text: An error, because indexes start at 1.
+    explanation: Indexes start at 0, so `[1]` is valid.
+  correct_option: b
+  explanation: List indexes start at 0, so `[1]` is the second item. `jq` prints strings in double quotes
+    unless you add `-r`.
+- id: ats160-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a parser does.
+  source_readings:
+  - sections/section-010/module-10/course-030-written-for-people-read-by-programs.md
+  prompt: What does a parser do?
+  options:
+  - id: a
+    text: It encrypts a configuration file.
+    explanation: A parser does not encrypt anything.
+  - id: b
+    text: It sends the configuration to a server.
+    explanation: A parser reads text; it does not send it anywhere.
+  - id: c
+    text: It reads text in one format, checks the rules and builds the data from it.
+    explanation: Correct. The program then works with that data.
+  - id: d
+    text: It adds missing commas to a JSON file.
+    explanation: A parser never changes or repairs the file. It reports an error.
+  correct_option: c
+  explanation: A parser turns text into data. When the text breaks a rule of the format, it stops with
+    an error.
+- id: ats160-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a parse error.
+  source_readings:
+  - sections/section-010/module-10/course-030-written-for-people-read-by-programs.md
+  prompt: '`jq` prints `parse error: Expected another key-value pair at line 4, column 1` for a JSON file
+    whose line 4 is `}`. What is the most likely mistake?'
+  options:
+  - id: a
+    text: Line 4 must be indented with two spaces.
+    explanation: JSON does not care about indentation.
+  - id: b
+    text: The file must start with a comment.
+    explanation: JSON does not allow comments at all.
+  - id: c
+    text: The `}` must be a `]`.
+    explanation: A mapping ends with `}`, so the bracket is right.
+  - id: d
+    text: A comma after the last pair on line 3.
+    explanation: Correct. JSON allows no comma after the last item.
+  correct_option: d
+  explanation: The parser names the place where it gave up. After a comma it expects another pair, so
+    the mistake is the comma on the line before.
